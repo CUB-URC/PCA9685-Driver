@@ -15,7 +15,7 @@ public:
 	Pca9685();
 	~Pca9685();
 
-	Pca9685(const Pca9785&) = delete;
+	Pca9685(const Pca9685&) = delete;
 	Pca9685& operator=(const Pca9685&) = delete;
 
 	// Open the linux i2c-dev nmode at device_path, use i2cdetect to detect for dynamic path, or create a udev rule
@@ -26,7 +26,7 @@ public:
 	void close();
 
 	// Program the chip-wide PWM frequency in Hz. This stub returns false.
-	bool setFrequency(double frequency_hz)
+	bool setFrequency(double frequency_hz);
 
 	// Drive one channel (0, ..., kChannelCount - 1) with a pulse width in microseconds. This stub returns false.
 	bool setPulseUs(int channel, double pulse_us);

@@ -3,7 +3,9 @@
 // Partial implementation for skeleton compilation
 
 Pca9685::Pca9685()
-	: fd_(-1), address_(kDefaultAddress), frequency_hz_(0,0) {}
+	: fd_(-1), 
+	  address_(kDefaultAddress), 
+	  frequency_hz_(0.0) {}
 
 Pca9685::~Pca9685() {
 	close();
@@ -31,8 +33,8 @@ bool Pca9685::setFrequency(double frequency_hz){
 bool Pca9685::setPulseUs(int channel, double pulse_us) {
 	// TODO convert pulse_us to the chip's 12-bit counts at the current frequency
 	// and write that channel. 
-	(void)channel
-	(void)pulse_us
+	(void)channel;
+	(void)pulse_us;
 	return false;
 }
 

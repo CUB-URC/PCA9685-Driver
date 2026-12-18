@@ -21,18 +21,18 @@ Destructor calls `close()`.
 
 ## What needs to be implemented
 
-`open`: open the `/dev/i2c-N` path you confirmed on the Jetson, select the slave address, and keep the file descriptor.
-`close`: clsoe the descriptor if it is open.
-`setFrequency`: put the chip to the requested PWM frequency, which all channels share.
-`setPulseUs`: turn a pulse width in microseconds into the chip's 12-bit counts at the current frequency, then write the one channel.
+`open`: open the `/dev/i2c-N` path you confirmed on the Jetson, select the slave address, and keep the file descriptor.\
+`close`: clsoe the descriptor if it is open.\
+`setFrequency`: put the chip to the requested PWM frequency, which all channels share.\
+`setPulseUs`: turn a pulse width in microseconds into the chip's 12-bit counts at the current frequency, then write the one channel.\
 `setChannelOff`: turn that channel fully off.
 
 Check channel range, reject callse when the device is not open, and return an error when encountering I2C errors.
 
 ### Optional Functions
 
-`setPulseCounts(channel, counts)`: Skip the math of us and write the 12-bit count directly.
-`setDuty(channel, duty)`: Set a duty cycle from 0.0 to 1.0 
+`setPulseCounts(channel, counts)`: Skip the math of us and write the 12-bit count directly.\
+`setDuty(channel, duty)`: Set a duty cycle from 0.0 to 1.0 \
 `setAngle(channel, degrees)`: Converts angle into pulse width, then calls setPulseUs, but needs servos own range, maybe seperate class to setup servos? and then feed that info from a .json or .yaml?
 
 ## Jetson I2C

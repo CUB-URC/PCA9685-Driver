@@ -1,10 +1,10 @@
 ## Folder Layout
 
-PCA9685-Driver/
-	README.md				this file
-	CMakeLists.txt			builds the skeleton as a static library
-	pca9685.h				class, public API, and hardware facts
-	pca9685.cpp 			unimplemented function bodies
+PCA9685-Driver/\
+	README.md				this file\
+	CMakeLists.txt			builds the skeleton as a static library\
+	pca9685.h				class, public API, and hardware facts\
+	pca9685.cpp 			unimplemented function bodies\
 	
 
 ## Public API

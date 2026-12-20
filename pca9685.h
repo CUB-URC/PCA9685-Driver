@@ -43,21 +43,20 @@
 #define PCA9685_MODE1_REGISTER       0x00
 #define PCA9685_MODE1_AUTO_INCREMENT 0x20
 
-
-using namespace std;
-
 class PCA9685 {
 public:
 
-	PCA9685(const std::string& bus = "/dev/i2c-1", uint8_t address = PCA9685_I2C_DEFAULT_ADDRESS); // Initializes the address to 0x40 and sets the driver to /dev/i2c-1
+    //Constructor
+	PCA9685(const std::string& bus = "/dev/i2c-1", std::uint8_t address = PCA9685_I2C_DEFAULT_ADDRESS); // Initializes the address to 0x40 and sets the driver to /dev/i2c-1
+	//Destructor
 	~PCA9685();
 
 	PCA9685(const PCA9685&) = delete;
 	PCA9685& operator=(const PCA9685&) = delete;
 
 	// SET and GET I2C Address
-	uint8_t get_i2c_address();
-	bool set_i2c_address(uint8_t new_address);
+	std::uint8_t get_i2c_address();
+	bool set_i2c_address(std::uint8_t new_address);
 
 	// SET and GET PWM frequency
 	bool set_pwm_frequency_in_hz(double freq_in_hz);
@@ -67,7 +66,7 @@ public:
 	bool setPulseUs(int channel, double pulse_us);
 
 	// Turn one channel fully off/on so that output stops/starts pulsing. This stub returns false.
-	bool set_pwm_full_on_or_off(uint8_t channel_number, bool flag_on_off);
+	bool set_pwm_full_on_or_off(std::uint8_t channel_number, bool flag_on_off);
 
 
 	//Turn off all channels
@@ -83,16 +82,16 @@ public:
 
 
 private:
-	uint8_t pca9685_i2c_address;
+	std::uint8_t pca9685_i2c_address;
 	int fd; //file descriptor
-	uint32_t osc_freq_hz = PCA9685_OSC_FREQ_HZ;
-	bool open_i2c_device(const char* device_name);
-	bool write_data_then_read_data(uint8_t* write_data, uint16_t write_length, uint8_t* read_data,uint16_t read_length);
-	bool write_data(uint8_t* data, uint16_t length); 
-	bool read_register(uint8_t register_address, uint8_t * value);
-	bool write_register(uint8_t register_address, uint8_t value, uint8_t num_attempts);
-	bool write_pwm_pulse(uint8_t register_address, uint16_t on_count, uint16_t off_count, uint8_t num_attempts);
-	bool write_pwm_full_on_or_full_off(uint8_t register_address, bool flag_on_off, uint8_t num_attempts);
-	bool read_pwm_pulse_bytes(uint8_t register_address, uint16_t * on_bytes, uint16_t * off_bytes);
+	std::uint32_t osc_freq_hz = PCA9685_OSC_FREQ_HZ;
+	bool open_i2c_device(const char* device_name, std::uint8_t address);
+	bool write_data_then_read_data(std::uint8_t* write_data, std::uint16_t write_length, std::uint8_t* read_data, std::uint16_t read_length);
+	bool write_data(std::uint8_t* data, std::uint16_t length); 
+	bool read_register(std::uint8_t register_address, std::uint8_t * value);
+	bool write_register(std::uint8_t register_address, std::uint8_t value, std::uint8_t num_attempts);
+	bool write_pwm_pulse(std::uint8_t register_address, std::uint16_t on_count, std::uint16_t off_count, std::uint8_t num_attempts);
+	bool write_pwm_full_on_or_full_off(std::uint8_t register_address, bool flag_on_off, std::uint8_t num_attempts);
+	bool read_pwm_pulse_bytes(std::uint8_t register_address, std::uint16_t * on_bytes, std::uint16_t * off_bytes);
 	bool enable_auto_increment();
 };

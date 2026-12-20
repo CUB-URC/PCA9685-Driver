@@ -10,7 +10,8 @@
 #define PCA9685_I2C_DEFAULT_ADDRESS 0x40 //Deafault PCA9685 I2C Slave Address
 #define PCA9685_OSC_FREQ_HZ 25000000 //25 MHz (Datasheet 7.3.5)
 #define RESOLUTION 4096 //12 bit resolution for PCA9685
-
+#define PCA9685_I2C_WRITE_ATTEMPTS_DEFAULT 3
+#define PCA9685_MAX_ADDRESS 0x7F
 
 // Number of Channels
 #define PCA9685_CHANNEL_MIN      0 // Minimum channel number
@@ -38,6 +39,9 @@
 #define PCA9685_PRESCALE 0xFE
 
 
+//MODE 1 Register
+#define PCA9685_MODE1_REGISTER       0x00
+#define PCA9685_MODE1_AUTO_INCREMENT 0x20
 
 
 using namespace std;
@@ -45,18 +49,11 @@ using namespace std;
 class PCA9685 {
 public:
 
-	PCA9685(string& bus = "/dev/i2c-1", uint8_t address); // Initializes the address to 0x40 and sets the driver to /dev/i2c-1
+	PCA9685(const std::string& bus = "/dev/i2c-1", uint8_t address = PCA9685_I2C_DEFAULT_ADDRESS); // Initializes the address to 0x40 and sets the driver to /dev/i2c-1
 	~PCA9685();
 
 	PCA9685(const PCA9685&) = delete;
 	PCA9685& operator=(const PCA9685&) = delete;
-
-	// Open the linux i2c-dev nmode at device_path, use i2cdetect to detect for dynamic path, or create a udev rule
-	// Returns true only after a real implementation has opened the device. This stub returns false.
-	bool open(const string& device_path, uint8_t address);
-	
-	// Release the I2C device. Safe to call when nothing is open.
-	void close();
 
 	// SET and GET I2C Address
 	uint8_t get_i2c_address();
@@ -64,7 +61,7 @@ public:
 
 	// SET and GET PWM frequency
 	bool set_pwm_frequency_in_hz(double freq_in_hz);
-	bool get_pwm_frequency_in_hz(double freq_in_hz);
+	bool get_pwm_frequency_in_hz(double& freq_in_hz);
 
 	// Drive one channel (0, ..., kChannelCount - 1) with a pulse width in microseconds. This stub returns false.
 	bool setPulseUs(int channel, double pulse_us);
@@ -74,7 +71,7 @@ public:
 
 
 	//Turn off all channels
-	bool set_all_channels_full_off(int channel);
+	bool set_all_channels_full_off();
 
 	//Reset I2C bus 
 	bool reset();
@@ -90,13 +87,12 @@ private:
 	int fd; //file descriptor
 	uint32_t osc_freq_hz = PCA9685_OSC_FREQ_HZ;
 	bool open_i2c_device(const char* device_name);
-	bool write_data_then_read_data(uint8_t write_data, uint16_t write_length, uint8_t* read_data,uint16_t read_length);
+	bool write_data_then_read_data(uint8_t* write_data, uint16_t write_length, uint8_t* read_data,uint16_t read_length);
 	bool write_data(uint8_t* data, uint16_t length); 
 	bool read_register(uint8_t register_address, uint8_t * value);
 	bool write_register(uint8_t register_address, uint8_t value, uint8_t num_attempts);
 	bool write_pwm_pulse(uint8_t register_address, uint16_t on_count, uint16_t off_count, uint8_t num_attempts);
 	bool write_pwm_full_on_or_full_off(uint8_t register_address, bool flag_on_off, uint8_t num_attempts);
 	bool read_pwm_pulse_bytes(uint8_t register_address, uint16_t * on_bytes, uint16_t * off_bytes);
-
-
+	bool enable_auto_increment();
 };

@@ -173,11 +173,11 @@ bool PCA9685::write_data_then_read_data(std::uint8_t* write_data, std::uint16_t 
 	}
 
 	//Set up the I2C messages for the write and read operations
-	struct i2c_msg messages[2] = {0};
+	struct i2c_msg messages[2] = {};
 	
 	//write the register address first
 	messages[0].addr = pca9685_i2c_address;
-	messages[0].flags = I2C_M_WR; //Write operation
+	messages[0].flags = 0; //Write operation
 	messages[0].len = write_length;
 	messages[0].buf = write_data;
 
@@ -329,7 +329,7 @@ bool PCA9685::write_pwm_full_on_or_full_off(std::uint8_t register_address, bool 
 bool PCA9685::set_pwm_full_on_or_off(std::uint8_t channel_number, bool flag_on_off)
 {
 	//check if the channel number is valid 
-	if((channel_number < PCA9685_CHANNEL_MIN) || (channel_number > PCA9685_CHANNEL_MAX))
+	if(channel_number > PCA9685_CHANNEL_MAX)
 	{
 		return false;
 	}
@@ -360,7 +360,7 @@ bool PCA9685::set_all_channels_full_off()
 				   num_attempts, The number of attempts to retry the write operation in case of failure.
 @return value : true if the write operation was successful, false otherwise.
 */
-bool write_pwm_pulse(std::uint8_t register_address, std::uint16_t on_count, std::uint16_t off_count, std::uint8_t num_attempts)
+bool PCA9685::write_pwm_pulse(std::uint8_t register_address, std::uint16_t on_count, std::uint16_t off_count, std::uint8_t num_attempts)
 {
 	if(on_count > RESOLUTION || off_count > RESOLUTION)
 	{
@@ -403,7 +403,7 @@ bool write_pwm_pulse(std::uint8_t register_address, std::uint16_t on_count, std:
 				   off_bytes, A pointer to store the OFF bytes read from the register.
 @return value : true if the read operation was successful, false otherwise.
 */
-bool read_pwm_pulse_bytes(std::uint8_t register_address, std::uint16_t * on_bytes, std::uint16_t * off_bytes)
+bool PCA9685::read_pwm_pulse_bytes(std::uint8_t register_address, std::uint16_t * on_bytes, std::uint16_t * off_bytes)
 {
 	if (on_bytes == NULL || off_bytes == NULL)
     {
@@ -441,12 +441,14 @@ bool PCA9685::set_pwm_frequency_in_hz(double freq_in_hz)
 
 	double prescaleval = (osc_freq_hz / (freq_in_hz * RESOLUTION)) - 1.0;
 
-	std::uint8_t prescale = static_cast<std::uint8_t>(prescaleval + 0.5); //Round to nearest integer
+	double rounded_prescale = prescaleval + 0.5; //Round to nearest integer
 
-	if(prescale < PCA9685_MIN_PRESCALE || prescale > PCA9685_MAX_PRESCALE)
+	if(rounded_prescale < PCA9685_MIN_PRESCALE || rounded_prescale > PCA9685_MAX_PRESCALE)
 	{
 		return false;
 	}
+
+	std::uint8_t prescale = static_cast<std::uint8_t>(rounded_prescale);
 
 	std::uint8_t old_mode;
 	if(!get_mode1(&old_mode))
@@ -584,10 +586,10 @@ bool PCA9685::reset()
 {
 	//Send a software reset command to the PCA9685 device using the General Call Address (0x00) and the Software Reset Command (0x06)
 	std::uint8_t reset_command = PACA9685_SOFTWARE_RESET;
-	struct i2c_msg message = {0};
+	struct i2c_msg message = {};
 
 	message.addr = PCA9685_I2C_GENERAL_CALL_ADDRESS;
-	message.flags = I2C_M_WR; //Write operation
+	message.flags = 0; //Write operation
 	message.len = 1; //Length of the reset command
 	message.buf = &reset_command; 
 

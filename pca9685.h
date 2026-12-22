@@ -54,6 +54,7 @@
 //MODE 1 Register
 #define PCA9685_MODE1_REGISTER       0x00
 #define PCA9685_MODE1_AUTO_INCREMENT 0x20 //Bit 5
+#define PCA9685_MODE1_SLEEP          0x10 //Bit 4
 
 
 //MODE 2 Register
@@ -63,8 +64,6 @@
 #define PCA9685_MODE1_RESTART        0x80 //Bit 7
 #define PCA9685_I2C_GENERAL_CALL_ADDRESS 0x00 //General Call Address for I2C
 #define PACA9685_SOFTWARE_RESET 0x06 //Software Reset Command for PCA968
-
-
 
 class PCA9685 {
 public:
